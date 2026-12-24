@@ -5,7 +5,8 @@ This file uses the format from [Keep a Changelog](https://keepachangelog.com/en/
 
 ## [Unreleased]
 
-n/a
+### Added
+ - basic script editor support for rust.
 
 ## 0.2.0 - 2026-09-17
 

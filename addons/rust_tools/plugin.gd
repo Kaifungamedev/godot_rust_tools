@@ -4,12 +4,12 @@ extends EditorPlugin
 var _toolbar: RustToolsToolbar
 var _constants_generator: RustToolsConstantsFileGenerator
 var _export_plugin: RustToolsExportPlugin
-
+var _code_edit_support:RustToolsCodeEditSupport
 
 func _enter_tree() -> void:
 	RustToolsSettings.register()
-
 	_export_plugin = RustToolsExportPlugin.new()
+	_code_edit_support = RustToolsCodeEditSupport.new()
 	add_export_plugin(_export_plugin)
 	_add_toolbar()
 	_constants_generator = RustToolsConstantsFileGenerator.new()
@@ -17,6 +17,9 @@ func _enter_tree() -> void:
 
 func _exit_tree() -> void:
 	_remove_toolbar()
+	if _code_edit_support:
+		_code_edit_support.remove()
+		_code_edit_support = null
 
 	if _export_plugin:
 		remove_export_plugin(_export_plugin)
